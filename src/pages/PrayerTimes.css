@@ -1,0 +1,394 @@
+.prayer-page { min-height: 100vh; padding-bottom: 60px; }
+
+/* Header */
+.prayer-header {
+  position: relative;
+  padding: 48px 0 40px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 40px;
+  overflow: hidden;
+}
+
+.prayer-header__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(26,122,74,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(212,160,23,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Topbar */
+.prayer-topbar {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+  padding: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.prayer-date { flex-shrink: 0; }
+
+.prayer-date__day {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.prayer-date__gregorian {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.prayer-date__hijri {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.prayer-controls { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+
+.prayer-search {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.prayer-input {
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: var(--transition);
+}
+
+.prayer-input:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(26,122,74,0.12);
+}
+
+.prayer-input::placeholder { color: var(--text-muted); }
+.prayer-input--city { width: 130px; }
+.prayer-input--country { width: 180px; }
+
+.prayer-select {
+  flex: 1;
+  min-width: 200px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: var(--font-sans);
+  outline: none;
+  cursor: pointer;
+}
+
+.prayer-select option { background: var(--bg-dark); }
+
+.prayer-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Error */
+.prayer-error {
+  background: rgba(214,90,74,0.1);
+  border: 1px solid rgba(214,90,74,0.3);
+  border-radius: 12px;
+  padding: 14px 20px;
+  font-size: 14px;
+  color: #d65a4a;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Loading */
+.prayer-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 60px;
+  color: var(--text-secondary);
+}
+
+/* Layout */
+.prayer-layout { display: flex; flex-direction: column; gap: 28px; }
+
+/* Next Prayer Card */
+.prayer-next {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary), rgba(212,160,23,0.2));
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  text-align: center;
+  border: 1px solid rgba(42,173,104,0.3);
+  box-shadow: 0 12px 40px rgba(26,122,74,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.prayer-next::before {
+  content: '🕌';
+  position: absolute;
+  font-size: 160px;
+  top: -20px;
+  right: -20px;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.prayer-next__label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 8px;
+}
+
+.prayer-next__name {
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 4px;
+}
+
+.prayer-next__arabic {
+  font-size: 1.4rem;
+  color: var(--accent-light);
+  margin-bottom: 12px;
+  font-weight: 700;
+  direction: rtl;
+}
+
+.prayer-next__time {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: white;
+  margin-bottom: 20px;
+  font-family: var(--font-serif);
+  text-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+/* Countdown */
+.prayer-countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.prayer-countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px;
+  padding: 12px 20px;
+  min-width: 72px;
+}
+
+.prayer-countdown__value {
+  font-size: 2rem;
+  font-weight: 900;
+  color: white;
+  font-family: var(--font-serif);
+  line-height: 1;
+}
+
+.prayer-countdown__label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.6);
+  margin-top: 4px;
+}
+
+.prayer-countdown__sep {
+  font-size: 2rem;
+  font-weight: 900;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 16px;
+}
+
+.prayer-next__location {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+}
+
+/* Prayer Grid */
+.prayer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.prayer-card {
+  padding: 24px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.prayer-card--next {
+  border-color: var(--primary-light) !important;
+  background: rgba(26,122,74,0.15) !important;
+  box-shadow: 0 4px 24px rgba(26,122,74,0.25) !important;
+}
+
+.prayer-card--passed {
+  opacity: 0.55;
+}
+
+.prayer-card__icon {
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.prayer-card__body { flex: 1; }
+
+.prayer-card__arabic {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-light);
+  direction: rtl;
+  line-height: 1;
+}
+
+.prayer-card__name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.prayer-card__desc {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.prayer-card__time {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  flex-shrink: 0;
+}
+
+.prayer-card--next .prayer-card__time { color: var(--primary-light); }
+
+.prayer-card__next-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--primary);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 0 var(--radius) 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.prayer-card__passed-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: rgba(42,173,104,0.2);
+  color: var(--primary-light);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 0 var(--radius) 0 10px;
+}
+
+/* Fact ticker */
+.prayer-fact {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 24px;
+  background: rgba(212,160,23,0.08);
+  border: 1px solid var(--border-accent);
+  border-radius: 14px;
+  animation: fadeInUp 0.5s ease;
+}
+
+.prayer-fact__icon { font-size: 22px; flex-shrink: 0; }
+
+.prayer-fact__text {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* Meta Grid */
+.prayer-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.prayer-meta-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 22px;
+  transition: var(--transition);
+}
+
+.prayer-meta-card:hover {
+  border-color: var(--border-accent);
+}
+
+.prayer-meta-card__label {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.prayer-meta-card__value {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+}
+
+@media (max-width: 900px) {
+  .prayer-grid { grid-template-columns: repeat(2, 1fr); }
+  .prayer-meta-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .prayer-grid { grid-template-columns: 1fr; }
+  .prayer-meta-grid { grid-template-columns: repeat(2, 1fr); }
+  .prayer-next__time { font-size: 2.5rem; }
+  .prayer-topbar { flex-direction: column; }
+  .prayer-search { flex-direction: column; }
+  .prayer-input--city, .prayer-input--country { width: 100%; }
+}
