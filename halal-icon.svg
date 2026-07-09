@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <circle cx="32" cy="32" r="30" fill="#0f5233"/>
+  <circle cx="32" cy="32" r="30" stroke="#2aad68" stroke-width="2"/>
+  <path d="M32 12 C20 18, 14 28, 14 38 C14 46, 22 52, 32 52 C42 52, 50 46, 50 38 C50 28, 44 18, 32 12Z" fill="#1a7a4a"/>
+  <path d="M32 16 C24 22, 20 30, 20 36 C20 42, 26 48, 32 48 C38 48, 44 42, 44 36 C44 30, 40 22, 32 16Z" fill="#2aad68"/>
+  <path d="M32 22 C28 26, 26 32, 26 36 C26 40, 28 42, 32 42 C36 42, 38 40, 38 36 C38 32, 36 26, 32 22Z" fill="#f0c84a"/>
+  <text x="32" y="37" text-anchor="middle" font-family="serif" font-size="14" font-weight="bold" fill="#0f5233">H</text>
+</svg>
